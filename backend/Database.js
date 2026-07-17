@@ -17,6 +17,5 @@ connection.on("error", (err) => {
     console.log("error en el servido", err)
 })
 
-connection();
 
 export default connection;

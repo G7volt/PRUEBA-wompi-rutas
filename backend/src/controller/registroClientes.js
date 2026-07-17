@@ -90,9 +90,9 @@ registroClienteController.verificarCodigo = async (req, res) => {
 
         const tokenRegistro = req.cookies.tokenRegistroCookie;
 
-        const decoded = jsonwebtoken.verify(tokenRegistroCookie, config.JWT.secret);
+        const decoded = jsonwebtoken.verify(tokenRegistro, config.JWT.secret);
 
-        const {email, tokenRegistro: storedCode} = decoded;
+        const {email, codigoAleatorio: storedCode} = decoded;
 
         if (solicitarCodigo !== storedCode) {
             return res.status(400).json({message: "Codigo Invalido"})

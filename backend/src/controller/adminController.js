@@ -13,13 +13,13 @@ const adminController = {};
 
 adminController.getAll = async (req, res) => {
     try {
-        const getClients = await adminModel.find();
+        const getAdmins = await adminModel.find();
 
-        if (!getClients) {
+        if (!getAdmins) {
             return res.status(404).json({message: "No se econtraron administradores"})
         }
 
-        return res.status(200).json(getClients);
+        return res.status(200).json(getAdmins);
     } catch (error) {
         console.log("error" + error)
         return res.status(500).json({message: "Internal server error"});
@@ -29,13 +29,13 @@ adminController.getAll = async (req, res) => {
 adminController.getById = async (req, res) => {
     try {
         
-        const getClient = await adminModel.getById(req.params.id)
+        const getAdmins = await adminModel.getById(req.params.id)
 
-        if (!getClient) {
+        if (!getAdmins) {
             return res.status(404).json({message: "No se encontro el administrador"})
         }
 
-        return res.status(200).json(getClient)
+        return res.status(200).json(getAdmins)
     } catch (error) {
         console.log("error" + error)
         return res.status(500).json({message: "Internal server error"});
