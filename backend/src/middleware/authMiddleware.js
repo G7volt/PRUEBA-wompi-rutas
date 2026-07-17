@@ -1,5 +1,5 @@
 import jsonwebtoken from "jsonwebtoken";
-import config from "../../config.js"
+import {config} from "../../config.js"
 
 export const validateAuthCookie=(allowedTypes = []) => {
     return (req, res, next) => {
@@ -12,7 +12,7 @@ export const validateAuthCookie=(allowedTypes = []) => {
 
             const decoded = jsonwebtoken.verify(authCookie, config.JWT.secret);
 
-            if(!allowedTypes.includes(decoded.usersType)){
+            if(!allowedTypes.includes(decoded.userType)){
                 return res.status(401).json({message: "Acceso No permitido"})
             }
             next()
@@ -22,5 +22,3 @@ export const validateAuthCookie=(allowedTypes = []) => {
         }
     }
 }
-
-return validateAuthCookie;

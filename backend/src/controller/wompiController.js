@@ -12,10 +12,10 @@ wompiController.generarToken = async (req, res) => {
                 "Content-Type": "application/x-www-form-urlencoded"
             },
             body: new URLSearchParams ({
-                grant_Type: config.wompi.Grant_Type,
-                audience: config.wompi.Audience,
-                client_id: config.wompi.Client_Id,
-                client_secret: config.wompi.Client_Secret
+                grant_type: config.wompi.GRANT_TYPE,
+                audience: config.wompi.AUDIENCE,
+                client_id: config.wompi.CLIENT_ID,
+                client_secret: config.wompi.CLIENT_SECRET
             })
         })
 

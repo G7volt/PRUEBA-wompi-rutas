@@ -104,7 +104,7 @@ registroAdminController.verificarCodigo = async (req, res) => {
 
         await admin.save();
 
-        res.clearCookie("tokenRegistroCookie")
+       /*  res.clearCookie("tokenRegistroCookie") */
 
         return res.status(200).json({message: "Email Verificado"})
     } catch (error) {

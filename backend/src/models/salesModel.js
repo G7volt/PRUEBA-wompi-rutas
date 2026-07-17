@@ -11,7 +11,6 @@ const salesSchema = new Schema({
     },
     purchaseDate: {
         type: Date,
-        default: Date.now()
     },
     total: {
         type: Number

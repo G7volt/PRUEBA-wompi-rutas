@@ -10,16 +10,14 @@ import registroAdminRoute from "./src/routes/registroAdminRoute.js"
 import inicioSesionAdminRoute from "./src/routes/inicioSesionAdminRoute.js"
 
 import wompiRoutes from "./src/routes/wompiRoutes.js";
+import salesRoute from "./src/routes/salesRoute.js";
 //---------------
 import cookieParser from "cookie-parser";
 import cors from "cors"
 import {config} from "./config.js";
 
-import { validateAuthCookie } from "./src/middleware/authMiddleware.js";
-
 const app = express();
 app.use(express.json())
-
 
 app.use(cookieParser());
 app.use(express.json());
@@ -34,6 +32,7 @@ app.use("/apiWompi/registrarAdmin", registroAdminRoute)
 app.use("/apiWompi/inicioSesionAdmin", inicioSesionAdminRoute)
 
 app.use("/apiWompi/wompiPayment", wompiRoutes);
+app.use("/apiWompi/ventas", salesRoute)
 //--------------
 
 export default app;
